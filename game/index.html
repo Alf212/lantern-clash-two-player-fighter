@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Clash — Two-Player Fighting Game</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #12081f;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  header { text-align: center; padding: 14px 12px 4px; }
+  header h1 { margin: 0; font-size: 28px; letter-spacing: 2px; color: #ffd166; }
+  header p { margin: 4px 0 0; font-size: 14px; color: #cbd5e1; }
+  #stage { position: relative; width: 960px; max-width: 96vw; }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #1b1040;
+    border: 3px solid #ffd166;
+    border-radius: 8px;
+  }
+  #actions { text-align: center; padding: 10px 0 0; }
+  .action-button {
+    padding: 12px 34px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #1b1040;
+    background: #ffd166;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .action-button:hover { background: #ffe08a; }
+  #controls {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px;
+    font-size: 14px;
+    color: #cbd5e1;
+    max-width: 960px;
+  }
+  #controls b { color: #ffd166; }
+  #status { font-size: 12px; color: #64748b; padding-bottom: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏮 LANTERN CLASH 🏮</h1>
+  <p>Mira Ember vs Batu Stone — a two-player fighting game on one keyboard</p>
+</header>
+<div id="stage">
+  <canvas id="game" width="960" height="540"></canvas>
+</div>
+<div id="actions">
+  <button id="fight-button" class="action-button" type="button">FIGHT</button>
+  <button id="rematch-button" class="action-button" type="button" hidden>REMATCH</button>
+</div>
+<div id="controls">
+  <span><b>P1 Mira:</b> A/D move · W jump · S block · F jab · G heavy · H uppercut · J special</span>
+  <span><b>P2 Batu:</b> ←/→ move · ↑ jump · ↓ block · , jab · . heavy · / uppercut · Right Shift special</span>
+  <span><b>Keys:</b> Enter start · R rematch · special costs 50 meter</span>
+</div>
+<div id="status">{}</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
